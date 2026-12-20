@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8e8e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dot Alarm">
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2U4ZThlNSIsImRlc2NyaXB0aW9uIjoiRG90LW1hdHJpeCBhbGFybSBjbG9jayB3aXRoIEFJIHNob3J0Y3V0cyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55IG1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibmFtZSI6IkRvdCBBbGFybSIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJEb3QgQWxhcm0iLCJzdGFydF91cmwiOiIuLi8iLCJ0aGVtZV9jb2xvciI6IiNlOGU4ZTUifQ==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAKBElEQVR4nO2dwW7cNhCGGaNPIOdk+JQeG7QXI8d1H8HIIyXv0b7BQo+QLHIy9hLA1wQ9bI0cYj1C0cM0LC1SWu2SM5yh/g8+rNdjiSJ/DocakXrx7dvfDoBzuahdAGAbCAhkAQGBLH4a/f716xf68OrVz1P/AxvY+C8vkhajz7CBzZQNhjCQBQQEsngmoHBsmxoLYQOb8PML3EgEOWAIA1lAQCALCAhkAQGBLCAgkAUEBLJALgw2WTbIhcEGuTBQDwgIZIFcGGyQCwP1wBAGsoCAQBYQEMgCAgJZjO9Er5auu4y/vLq6ds49Ph7iPw3DE3uZLLBSAY3k0vdb59zd3dsl/ztlvE5JrSgXdnPzxp2oleWMDrvf3x8tD32wbtN4LqzrLumH1DMFNTyJYJ6F+ru5eXNz84ZOfWqZbdm0GURTy+12H2NNLNfKcqZU1ffbvt96ERc8ox5ai4HObqeFg1rO2EdlayxUGqcyqo+p59kcDgc34QOS3y9kZhZ2lBm35Jy7vr6mX/XU4Xk2Yw808/9qbSjgKDsqseJVNe+NtNVz0sZ2MjUcsJimV2VJFtL0oGY1iH79+rdRuKNcOp64nKZDbHsC6rrL169/cz8ClBGaB7KpstGFGJWRsSHMV3FOeKsK3w38tdga0cx4oGQHTTohi4Q9wZYrsiGg3e7j6JsGfI+b7QBWNGTgPhDd43FR+Bk7f3NMDcR9v6WL1Z9TeyagUR4keSxJG98LffgZa8i6elwkoPhi9/v76m0xZaN3CAt9OFVlPAG2qx73o/BH1eOcm88E10WjgHa7j3EEYOU2z0nEHWCqq6gNidStC6N4WfPtHG6SXYWy+qMvNbSXuvtAXXc5FfGslrBCtN0l0jWEUSfzulmzH/KMupO2sUyRgJZEzWsj6YxVaUiFgNYTNZ+K/pi6voAQNc+zPKauQn0BIeI5FaooJRqqLCBEzaeiLaaumQuLV/ch7pln6gbHVK6DaH9dGAH1HGVmcrq6dWE+xw5OIqmeismyOgLCzKsgVI21NFQhF9Z1l4iaS+FnZG4ioG4wFxY+5YO4J4c4ppbPlEkLqPq0szHiTiisIVEBQT0ySGpINIhuZhEF8MgJyK8GhIz48GsUxc4oJ6DHx4N/ghMaKo7vmcJ1KxQDhX0ivELTT8XrIbnAQyYSqrBHIl2k6RU5eljSG82vC9O8KqUBZrriMDyZXxeGnBc3dR25RBBNe00KnAiMiPcUKA7780Dh7swOz2xI4St8s7mVi4GKg0fG5BFOkIlu8wv1yCBZz4weyGjmq+tezvx1GL6LlaQgfE6otY3Gz2ZeN7GZUSUVh3EWZmLm1XUv6UfsHxuDywPR+KV58lWq7ek4mh0SzV2YRjHGIUzzc6vFPUfXvdSmIZlq58qFhWhzP0zjjkINhTX/9esXk+vCVMEdtaiKiuJ+a2ZdmM7sqVjT6tFQCFOj1N9cQQbhRtWpIQ5Y1oUpjJqBM7QuLEwCa4iga/kDVTF13283m9vihy0/jde28DRTPcPw/ewjaJiXhU3QdZfF7wbxpjKqu5/qsYgGDbG2wlqC6POgtq+ugBy4+3DLAqrufgglxWCiZQFlEjoe006IlfIC0hA4AzEKPxMdvqjAVQ2i8ydfZY+pwYfNpOXLvDd+lO84uj4oaaNqDg/cgobIaXeJxznMocFblIWvLdoMopkmPjnCqjgXk7sPVCoXZpr23M9RFOXClKzEYI12zz64EmmWzWa0OYSdjZI2NkThIHpqd6OWdnLJSa+2B9aF/U9j7meqMz88fC54lsICasnTzAAn5IEH+o/G3I+b7swIooEiJNaF6ecM99PYKKZrXRhRMRemcDxSWCRPTruXj4HM5VDPblorToh1Xy+WINpuGrVV+Ha5KL9HopJshluWc8gfWWTOUoSZlT2K9kiEgDjOUgpjy3r0YyKI0UzL94GU9HslxWCCV0DmZmTgVFiGMD26qT7Tru5+uPfmLi8gCtP0zOQraqi6eohw1/riB2fZnUPPRMwjryEl6vEw7c7B8q4MCMjpE5CbncNrzIWpQrg5FarHGdojcb+/5zhsJmKNqlM9TI0i9L4wgbMsYRi+s7Yu9/EVwrIujL6n98zpUY+HqY21SSeueTN7JLofuyzomczHlA2rtanHPRcQ36sO1v66p3wZKZTOCKYJPLF2AXlOVZJ+3YTgfWHseEE0+cI5PvDO1PZhfWeq0OMcOqdjTSJcz7xD2DA8+V3r4XvEIA1RhbO6Hyfw3vjD4QDpyFPnvfGjPMjRvfIW2uh8+9Ma6Pvt9fWzLRZKtam3qflI69T2EaAUfLd/PBICiofhq6trUg80VIRkNXJHPwRjLmzKxl/t4+NhJdvBsOK7YlJG3G3Kex8opOsuwyuEdMoSdksn5X6ccAxE1wbHw4Gv0ilXxIScB3LWsmNGubq6LruJ3TwtLyxcJ8LeXVRA8cCM/EZxxKIfQtoDhZdH6oGGMgkrUFg9ruIQxrdjzaqo3gnZc2Ezewjh6Y4iHF14aj4XpnwfqgagnBdre6nLhSWXKSEeOo9RxlQSRdP46sO5FVRVUYVcmP8+dEKIqRcSdzOqRoH2Sn4WvROdJHxPL9RzlO+//kIfPr17z7faazn1BeQsrELUgJdOyMWHnXxJnhWg7umJYXhKqkfVYA+SqBCQm85yQEPOub7fJt2Pc+6f3zfChRmhRUAuleVwiIrUdyFFAnI/NAT1hCivBF0CckE8pLziJLm7e/vp3fvkn6oH0XVyYUdtkomOlc/UkmHQX3/8SR9qtRfLHon5Nstj6ibXdcSXOQxPFx92ob+5+LDz6nH12kvdEOZZElM3sDYoLvzUvWaCZFR95PLoFZBzbr+/p7qbj4rsPqKf7AD+Mvt+62tALUpjoJFNcnH0aCGLUegq4ksIVyWragunLRe2kDisnqp6W0x1g+pJroWoHsJChuEprFPTcU9I3AFGV6ocMwIifM36NYojA+U7Wc0Uj7qEIekQxgTkgg46NXhpvleULBtdyMPDZ3PqcRYFRCT9vGbfEzIq5zA8Sa4lLYtVARGxjOIunjmo5Sw1T546LKGtcCeJbQER1AxW3A/R91vr0iFs3AdabhNvLOwm3FLy+5iFNwuWn4h0o7kOT7JRmgs72yZnUFg42J09JvqyKa/Dk2za3Knea2jmSdmyk7W7u7ckrNFh6bn3NkarJC3EQDNQ4y3JKC1XFdnMOyE6435/37B0iJrrwoRtfItuNrcc94o2m9vN5pb0uqQ8bdiYyYVxM7VWfyqIbt61LAQCAlk0HgMBbiAgkAUEBLKAgEAWEBDIYnwnunpuBTa2bFrLhcFG2AZDGMgCAgJZrCgXBhvkwoA6MISBLCAgkAUEBLKAgEAWEBDIAgICWSAXBpssG+TCYINcGKgHBASyQC4MNsiFgXpgCANZQEAgi38BC6kK459li8sAAAAASUVORK5CYII=">
+<title>Dot Alarm</title>
+<style>
+:root{
+  --bg:#e8e8e5; --panel:#f4f4f1; --card:#fbfbfa; --ink:#111110; --muted:#8a8a86;
+  --faint:#c9c9c4; --dotgrid:#cfcfca; --red:#e62b25; --line:#dcdcd7;
+  --shadow:0 1px 2px rgba(20,20,18,.05),0 12px 32px rgba(20,20,18,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0c0b;--panel:#161615;--card:#1c1c1a;--ink:#f4f4f0;--muted:#9a9a94;
+  --faint:#3a3a37;--dotgrid:#2b2b28;--line:#2a2a27;--shadow:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:14px;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 4px 0}
+h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
+.date{color:var(--muted);font-weight:600;font-size:14px;margin-top:5px}
+.status-pill{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.status-dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.status-pill.armed .status-dot{background:var(--red);box-shadow:0 0 0 4px rgba(230,43,37,.16)}
+
+/* dot-matrix clock */
+.clock{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  padding:20px 16px 14px;position:relative;overflow:hidden}
+.clock::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(var(--dotgrid) 1.1px,transparent 1.2px);background-size:13px 13px;opacity:.65}
+.clock canvas{position:relative;display:block;margin:0 auto;width:min(240px,62vw);height:auto}
+.clock-meta{position:relative;display:flex;justify-content:space-between;align-items:center;
+  color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px 6px 2px}
+.clock-meta .ampm{color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:4px 10px;letter-spacing:.12em}
+
+/* dial + AI */
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.dial-wrap{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;padding:14px;aspect-ratio:1;width:100%;min-width:0}
+.dial-wrap svg{width:100%;height:100%;max-width:230px}
+.ai{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0;align-content:center}
+.ai button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 2px;border-radius:18px}
+.ai button:active{transform:scale(.95)}
+.ai .orb{width:min(64px,15vw);height:min(64px,15vw);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#141412}
+.ai .orb svg{width:30px;height:30px}
+.ai .name{font-size:11.5px;white-space:nowrap;font-weight:700;color:var(--muted)}
+.orb.Muse{background:#d9d0bf}.orb.gemini{background:#f4b9e4}
+.orb.claude{background:#a9c6ae}.orb.notebook{background:#c3b8f2}
+
+/* arm bar */
+.arm{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:16px}
+.next-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.next-label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
+.next-val{font-size:17px;font-weight:800;letter-spacing:-.01em;text-align:right}
+.arm-btn{width:100%;background:var(--ink);color:var(--bg);border-radius:999px;padding:16px;
+  font-size:16px;font-weight:800;letter-spacing:.14em;display:flex;align-items:center;justify-content:center;gap:10px}
+.arm-btn .rec{width:11px;height:11px;border-radius:50%;background:var(--red)}
+.arm-btn.armed{background:var(--red);color:#fff}
+.arm-btn.armed .rec{background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.arm-sub{display:flex;gap:8px;margin-top:10px}
+.arm-sub button{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 6px;
+  font-size:13px;font-weight:700;background:var(--panel)}
+.arm-note{margin:12px 4px 0;color:var(--muted);font-size:12.5px;line-height:1.45;text-align:center}
+.arm-note b{color:var(--ink)}
+
+/* alarms */
+.alarms-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0}
+.alarms-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.add-btn{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);
+  font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:14px;text-align:left;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%}
+.card.off{opacity:.52}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.toggle{width:46px;height:46px;min-height:46px;border-radius:50%;background:var(--ink);color:var(--bg);
+  font-size:11px;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;flex:none}
+.card.off .toggle{background:transparent;color:var(--muted);border:1.5px solid var(--faint)}
+.card .when{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-align:right;padding-top:4px}
+.card .label{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .time{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.card .time small{font-size:14px;color:var(--muted);font-weight:700;margin-left:3px}
+.empty{grid-column:1/-1;background:var(--panel);border:1.5px dashed var(--faint);border-radius:24px;
+  padding:26px 18px;text-align:center;color:var(--muted);font-weight:600;line-height:1.5}
+
+/* ruler quick-set */
+.ruler{background:#111110;color:#f4f4f0;border-radius:999px;padding:10px 8px 10px 18px;
+  display:flex;align-items:center;gap:12px;overflow:hidden;user-select:none}
+.ruler .strip{flex:1;height:44px;position:relative;cursor:ew-resize;touch-action:none;
+  background:repeating-linear-gradient(90deg,rgba(244,244,240,.55) 0 1px,transparent 1px 9px) center/100% 16px no-repeat,
+             repeating-linear-gradient(90deg,rgba(244,244,240,.9) 0 1px,transparent 1px 45px) center/100% 28px no-repeat}
+.ruler .strip::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--red);transform:translateX(-50%)}
+.ruler .readout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111110;
+  padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;pointer-events:none}
+.ruler .plus{width:44px;height:44px;min-height:44px;border-radius:50%;background:#f4f4f0;color:#111110;
+  font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.ruler-hint{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin:8px 0 0}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.55;padding:2px 18px 0}
+
+/* sheet */
+.sheet-back{position:fixed;inset:0;background:rgba(10,10,9,.45);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.sheet-back.open{display:flex}
+.sheet{background:var(--card);width:min(560px,100%);border-radius:28px 28px 0 0;
+  padding:20px 20px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px)}
+.sheet h3{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
+.sheet label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--muted);margin:14px 0 7px}
+.sheet input[type=time],.sheet input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:700;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;min-height:52px}
+.days{display:flex;gap:7px}
+.days button{flex:1;height:46px;border-radius:50%;border:1.5px solid var(--faint);font-weight:800;font-size:13px;color:var(--muted)}
+.days button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-actions{display:flex;gap:10px;margin-top:22px}
+.sheet-actions .save{flex:1;background:var(--ink);color:var(--bg);border-radius:999px;padding:15px;font-weight:800;letter-spacing:.06em}
+.sheet-actions .del{border:1px solid var(--line);border-radius:999px;padding:15px 20px;font-weight:800;color:var(--red)}
+.sheet-actions .cancel{border:1px solid var(--line);border-radius:999px;padding:15px 20px;font-weight:800}
+
+/* ringing */
+.ring{position:fixed;inset:0;background:var(--ink);color:var(--bg);z-index:60;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  padding:32px 24px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 32px)}
+.ring.open{display:flex;animation:ringflash 1s steps(2) infinite}
+@keyframes ringflash{50%{background:#2a0d0c}}
+.ring .rtime{font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ring .rlabel{font-size:20px;font-weight:700;opacity:.75}
+.ring .rdots{display:flex;gap:9px;margin-bottom:8px}
+.ring .rdots i{width:11px;height:11px;border-radius:50%;background:var(--red);animation:pulse .7s infinite}
+.ring .rdots i:nth-child(2){animation-delay:.15s}.ring .rdots i:nth-child(3){animation-delay:.3s}
+.ring .stop{width:min(340px,100%);background:var(--red);color:#fff;border-radius:999px;padding:19px;
+  font-size:17px;font-weight:800;letter-spacing:.12em;margin-top:20px}
+.ring .snooze{width:min(340px,100%);border:1.5px solid rgba(244,244,240,.4);color:inherit;
+  border-radius:999px;padding:16px;font-size:15px;font-weight:800;letter-spacing:.1em}
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 22px);
+  transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;
+  padding:13px 20px;font-weight:700;font-size:14px;z-index:70;transition:transform .3s,opacity .3s,visibility .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media (min-width:900px){
+  .app{max-width:1040px;display:grid;align-items:start;grid-template-columns:1fr 1fr;align-content:start;
+    grid-template-areas:"head head" "clock arm" "mid alarms" "mid ruler" "foot foot"}
+  header{grid-area:head}.clock{grid-area:clock}.mid{grid-area:mid}.arm{grid-area:arm}
+  .alarms-block{grid-area:alarms}.ruler-block{grid-area:ruler}footer{grid-area:foot}
+  .clock canvas{width:270px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div><h1>Alarm</h1><div class="date" id="dateLine">—</div></div>
+    <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">NOT ARMED</span></div>
+  </header>
+
+  <section class="clock" aria-label="Current time">
+    <canvas id="dotClock" width="440" height="1000" aria-hidden="true"></canvas>
+    <div class="clock-meta"><span id="clockDate">—</span><span class="ampm" id="ampm">AM</span></div>
+  </section>
+
+  <section class="mid">
+    <div class="dial-wrap" aria-hidden="true"><svg id="dial" viewBox="0 0 200 200"></svg></div>
+    <div class="ai" aria-label="AI shortcuts">
+      <button data-app="muse"><span class="orb muse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="7.5"/></svg></span><span class="name">Muse</span></button>
+      <button data-app="gemini"><span class="orb gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 5.8 3.4 8.4 10 10-6.6 1.6-9.2 4.2-10 10-.8-5.8-3.4-8.4-10-10C8.6 10.4 11.2 7.8 12 2Z"/></svg></span><span class="name">Gemini</span></button>
+      <button data-app="claude"><span class="orb claude"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span><span class="name">Claude</span></button>
+      <button data-app="notebook"><span class="orb notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></span><span class="name">NotebookLM</span></button>
+    </div>
+  </section>
+
+  <section class="arm">
+    <div class="next-line"><span class="next-label">NEXT ALARM</span><span class="next-val" id="nextVal">None on</span></div>
+    <button class="arm-btn" id="armBtn"><span class="rec"></span><span id="armText">ARM ALARMS</span></button>
+    <div class="arm-sub">
+      <button id="testBtn">Test in 10s</button>
+      <button id="soundBtn">Test sound</button>
+      <button id="clockBtn">Backup in Clock</button>
+    </div>
+    <p class="arm-note" id="armNote">Tap <b>Arm</b>, plug in, and leave this app open. A web app can't ring once iOS closes it — that's why the backup matters.</p>
+  </section>
+
+  <section class="alarms-block">
+    <div class="alarms-head"><h2>Your alarms</h2><button class="add-btn" id="addBtn" aria-label="Add alarm">+</button></div>
+    <div class="cards" id="cards" style="margin-top:12px"></div>
+  </section>
+
+  <section class="ruler-block">
+    <div class="ruler">
+      <div class="strip" id="rulerStrip"><span class="readout" id="rulerReadout">7:00 AM</span></div>
+      <button class="plus" id="rulerAdd" aria-label="Add alarm at ruler time">+</button>
+    </div>
+    <p class="ruler-hint">Drag the ruler to pick a time, tap + to add it</p>
+  </section>
+
+  <footer id="installHint">On iPhone: Share → Add to Home Screen, then open it from there so it runs full screen.</footer>
+</main>
+
+<div class="sheet-back" id="sheetBack">
+  <div class="sheet" role="dialog" aria-label="Edit alarm">
+    <h3 id="sheetTitle">New alarm</h3>
+    <label for="fTime">TIME</label>
+    <input type="time" id="fTime" value="07:00">
+    <label for="fLabel">LABEL</label>
+    <input type="text" id="fLabel" placeholder="Wake up" maxlength="40">
+    <label>REPEAT</label>
+    <div class="days" id="fDays"></div>
+    <div class="sheet-actions">
+      <button class="cancel" id="sheetCancel">Cancel</button>
+      <button class="del" id="sheetDelete" style="display:none">Delete</button>
+      <button class="save" id="sheetSave">Save alarm</button>
+    </div>
+  </div>
+</div>
+
+<div class="ring" id="ring" role="alertdialog" aria-label="Alarm ringing">
+  <div class="rdots"><i></i><i></i><i></i></div>
+  <div class="rtime" id="ringTime">7:00</div>
+  <div class="rlabel" id="ringLabel">Wake up</div>
+  <button class="stop" id="ringStop">STOP</button>
+  <button class="snooze" id="ringSnooze">SNOOZE 5 MIN</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var KEY="dot-alarm-v1", ARMKEY="dot-alarm-armed";
+var DAYNAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var alarms=[], armed=false, armedAt=0, wakeLock=null, audioCtx=null, keepOsc=null;
+var ringing=null, ringTimer=null, vibTimer=null, snoozeAt=0, snoozeLabel="", testAt=0;
+var fired={}; try{fired=JSON.parse(localStorage.getItem(KEY+"-fired")||"{}")}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(alarms))}catch(e){}}
+function load(){
+  try{alarms=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){alarms=null}
+  if(!Array.isArray(alarms)){
+    alarms=[{id:"seed1",time:"06:30",label:"Wake up",on:false,days:[1,2,3,4,5]},
+            {id:"seed2",time:"07:30",label:"Get ready",on:false,days:[]}];
+    save();
+  }
+}
+function uid(){return "a"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmt12(h,m){var ap=h>=12?"PM":"AM";var hh=h%12||12;return hh+":"+(m<10?"0":"")+m+" "+ap}
+function fmtTime(t){var p=t.split(":");return fmt12(+p[0],+p[1])}
+function daysText(a){
+  if(!a.days||!a.days.length)return "Once";
+  if(a.days.length===7)return "Every day";
+  if(a.days.join()==="1,2,3,4,5")return "Weekdays";
+  if(a.days.join()==="0,6")return "Weekends";
+  return a.days.slice().sort().map(function(d){return DAYNAMES[d]}).join(" ");
+}
+function nextOccurrence(a,from){
+  var p=a.time.split(":"),h=+p[0],m=+p[1];
+  for(var i=0;i<9;i++){
+    var d=new Date(from.getFullYear(),from.getMonth(),from.getDate()+i,h,m,0,0);
+    if(d<=from)continue;
+    if(a.days&&a.days.length&&a.days.indexOf(d.getDay())<0)continue;
+    return d;
+  }
+  return null;
+}
+function nextAlarm(){
+  var now=new Date(),best=null,bestA=null;
+  alarms.forEach(function(a){if(!a.on)return;var d=nextOccurrence(a,now);
+    if(d&&(!best||d<best)){best=d;bestA=a}});
+  if(snoozeAt>Date.now()&&(!best||snoozeAt<best.getTime()))return{at:new Date(snoozeAt),alarm:{label:snoozeLabel+" (snooze)"}};
+  if(testAt>Date.now()&&(!best||testAt<best.getTime()))return{at:new Date(testAt),alarm:{label:"Test alarm"}};
+  return best?{at:best,alarm:bestA}:null;
+}
+function inText(at){
+  var ms=at-Date.now();if(ms<0)ms=0;
+  var mins=Math.round(ms/60000);
+  if(mins<1)return "in under a minute";
+  if(mins<60)return "in "+mins+" min";
+  var h=Math.floor(mins/60),m=mins%60;
+  if(h<24)return "in "+h+"h"+(m?" "+m+"m":"");
+  return "in "+Math.floor(h/24)+"d "+(h%24)+"h";
+}
+var toastT=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3400)}
+
+/* ---------- dot-matrix clock ---------- */
+var FONT={
+ "0":["01110","10001","10011","10101","11001","10001","01110"],
+ "1":["00100","01100","00100","00100","00100","00100","01110"],
+ "2":["01110","10001","00001","00010","00100","01000","11111"],
+ "3":["11111","00010","00100","00010","00001","10001","01110"],
+ "4":["00010","00110","01010","10010","11111","00010","00010"],
+ "5":["11111","10000","11110","00001","00001","10001","01110"],
+ "6":["00110","01000","10000","11110","10001","10001","01110"],
+ "7":["11111","00001","00010","00100","01000","01000","01000"],
+ "8":["01110","10001","10001","01110","10001","10001","01110"],
+ "9":["01110","10001","10001","01111","00001","00010","01100"]};
+function drawDots(){
+  var c=$("dotClock"),ctx=c.getContext("2d"),now=new Date();
+  var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  var ink=dark?"#f4f4f0":"#141412",grey=dark?"#55554f":"#b9b9b3";
+  var h=now.getHours(),lines=[
+    {s:String(h%12||12).padStart(2,"0"),col:ink},
+    {s:String(now.getMinutes()).padStart(2,"0"),col:ink},
+    {s:String(now.getSeconds()).padStart(2,"0"),col:grey}];
+  ctx.clearRect(0,0,c.width,c.height);
+  var cols=11,rows=25,cell=Math.min(c.width/cols,c.height/rows);
+  var ox=(c.width-cell*cols)/2,oy=(c.height-cell*rows)/2,r=cell*0.34;
+  lines.forEach(function(line,li){
+    ctx.fillStyle=line.col;
+    for(var di=0;di<2;di++){var g=FONT[line.s[di]];
+      for(var y=0;y<7;y++)for(var x=0;x<5;x++){
+        if(g[y][x]!=="1")continue;
+        var cx=ox+(di*6+x+0.5)*cell,cy=oy+(li*9+y+0.5)*cell;
+        ctx.beginPath();ctx.arc(cx,cy,r,0,6.2832);ctx.fill();
+      }}
+  });
+  $("ampm").textContent=h>=12?"PM":"AM";
+  var dstr=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("dateLine").textContent=dstr;
+  $("clockDate").textContent=now.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+  drawDial(now);
+}
+/* ---------- dial ---------- */
+var dialBuilt=false;
+function buildDial(){
+  var svg=$("dial"),dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  var ink=dark?"#f4f4f0":"#141412",faint=dark?"#4a4a45":"#c4c4be",face=dark?"#232320":"#ffffff";
+  var s='<circle cx="100" cy="100" r="97" fill="'+face+'"/>';
+  for(var i=0;i<60;i++){
+    var a=(i*6-90)*Math.PI/180,big=i%5===0,r1=big?82:88;
+    s+='<line x1="'+(100+Math.cos(a)*r1)+'" y1="'+(100+Math.sin(a)*r1)+
+       '" x2="'+(100+Math.cos(a)*94)+'" y2="'+(100+Math.sin(a)*94)+
+       '" stroke="'+(big?ink:faint)+'" stroke-width="'+(big?2.4:1.2)+'" stroke-linecap="round"/>';
+  }
+  s+='<g id="alarmMark"></g><line id="hourHand" x1="100" y1="100" x2="100" y2="58" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
+  s+='<line id="minHand" x1="100" y1="100" x2="100" y2="30" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>';
+  s+='<circle cx="100" cy="100" r="27" fill="'+ink+'"/><path d="M100 84 L111 108 L89 108 Z" fill="'+face+'"/>';
+  svg.innerHTML=s;dialBuilt=true;
+}
+function drawDial(now){
+  if(!dialBuilt)buildDial();
+  var hh=$("hourHand"),mh=$("minHand");if(!hh)return;
+  hh.setAttribute("transform","rotate("+(((now.getHours()%12)+now.getMinutes()/60)*30)+" 100 100)");
+  mh.setAttribute("transform","rotate("+((now.getMinutes()+now.getSeconds()/60)*6)+" 100 100)");
+  var nx=nextAlarm(),mark=$("alarmMark");
+  if(nx&&mark){
+    var a=(((nx.at.getHours()%12)+nx.at.getMinutes()/60)*30-90)*Math.PI/180;
+    mark.innerHTML='<circle cx="'+(100+Math.cos(a)*94)+'" cy="'+(100+Math.sin(a)*94)+'" r="5" fill="#e62b25"/>';
+  }else if(mark)mark.innerHTML="";
+}
+
+/* ---------- cards ---------- */
+function renderCards(){
+  var wrap=$("cards");wrap.innerHTML="";
+  if(!alarms.length){
+    wrap.innerHTML='<div class="empty">No alarms yet.<br>Tap + or drag the ruler below.</div>';
+  }
+  alarms.slice().sort(function(a,b){return a.time<b.time?-1:1}).forEach(function(a){
+    var card=document.createElement("div");
+    card.className="card"+(a.on?"":" off");
+    var p=a.time.split(":"),ap=+p[0]>=12?"PM":"AM",hh=+p[0]%12||12;
+    card.innerHTML='<div class="top"><button class="toggle" aria-label="Toggle alarm">'+(a.on?"ON":"OFF")+
+      '</button><div class="when">'+daysText(a).toUpperCase()+'</div></div>'+
+      '<div><div class="label"></div><div class="time">'+hh+":"+(+p[1]<10?"0":"")+(+p[1])+"<small>"+ap+"</small></div></div>";
+    card.querySelector(".label").textContent=a.label||"Alarm";
+    card.querySelector(".toggle").addEventListener("click",function(e){
+      e.stopPropagation();a.on=!a.on;save();renderCards();updateStatus();
+      toast(a.on?("Alarm on — "+fmtTime(a.time)):"Alarm off");
+    });
+    card.addEventListener("click",function(){openSheet(a)});
+    wrap.appendChild(card);
+  });
+  updateNext();
+}
+function updateNext(){
+  var nx=nextAlarm();
+  $("nextVal").textContent=nx?(fmt12(nx.at.getHours(),nx.at.getMinutes())+" · "+inText(nx.at)):"None on";
+}
+function updateStatus(){
+  $("statusPill").classList.toggle("armed",armed);
+  $("statusText").textContent=armed?"ARMED":"NOT ARMED";
+  $("armBtn").classList.toggle("armed",armed);
+  $("armText").textContent=armed?"ARMED — TAP TO DISARM":"ARM ALARMS";
+  updateNext();
+}
+
+/* ---------- audio / wake lock ---------- */
+function ensureAudio(){
+  if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function beep(freq,when,dur,vol){
+  if(!audioCtx)return;
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+when;
+  o.type="sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.5,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.05);
+}
+function chime(){ensureAudio();beep(880,0,.28,.45);beep(1174.7,.22,.34,.45);beep(1568,.48,.5,.4)}
+function startKeepalive(){
+  if(!audioCtx||keepOsc)return;
+  try{keepOsc=audioCtx.createOscillator();var g=audioCtx.createGain();
+    g.gain.value=0.0001;keepOsc.frequency.value=30;
+    keepOsc.connect(g);g.connect(audioCtx.destination);keepOsc.start();}catch(e){}
+}
+function stopKeepalive(){if(keepOsc){try{keepOsc.stop()}catch(e){}keepOsc=null}}
+function requestWake(){
+  if(!("wakeLock" in navigator))return;
+  navigator.wakeLock.request("screen").then(function(wl){
+    wakeLock=wl;wl.addEventListener("release",function(){wakeLock=null});
+  }).catch(function(){});
+}
+function arm(fromTest){
+  var anyOn=alarms.some(function(a){return a.on})||testAt>Date.now()||snoozeAt>Date.now();
+  if(!anyOn){toast("Turn an alarm ON first, then arm");return false}
+  ensureAudio();chime();startKeepalive();requestWake();
+  if("Notification" in window&&Notification.permission==="default"){
+    try{Notification.requestPermission()}catch(e){}
+  }
+  armed=true;armedAt=Date.now();
+  try{localStorage.setItem(ARMKEY,"1")}catch(e){}
+  $("armNote").innerHTML="Armed. <b>Leave this app open and plugged in</b> — screen stays awake. It will ring out loud at the time above.";
+  updateStatus();
+  if(!fromTest)toast("Armed — next alarm "+$("nextVal").textContent);
+  return true;
+}
+function disarm(){
+  armed=false;testAt=0;
+  try{localStorage.removeItem(ARMKEY)}catch(e){}
+  stopKeepalive();
+  if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
+  $("armNote").innerHTML="Tap <b>Arm</b>, plug in, and leave this app open. A web app can't ring once iOS closes it — that's why the backup matters.";
+  updateStatus();toast("Disarmed");
+}
+$("armBtn").addEventListener("click",function(){armed?disarm():arm(false)});
+$("soundBtn").addEventListener("click",function(){ensureAudio();chime();toast("That's the alarm sound")});
+$("testBtn").addEventListener("click",function(){
+  testAt=Date.now()+10000;
+  if(arm(true))toast("Test alarm rings in 10 seconds — keep the app open");
+  updateStatus();
+});
+$("clockBtn").addEventListener("click",function(){
+  toast("Opening Clock — set the same time there as a backup");
+  setTimeout(function(){window.location.href="clock-alarm://"},350);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){
+    if(armed){requestWake();ensureAudio()}
+    tick();
+  }
+});
+
+/* ---------- ringing ---------- */
+function startRing(label,timeText,alarmId){
+  if(ringing)return;
+  ringing={label:label,alarmId:alarmId||null};
+  $("ringLabel").textContent=label||"Alarm";
+  $("ringTime").textContent=timeText;
+  $("ring").classList.add("open");
+  ensureAudio();
+  var pattern=function(){beep(880,0,.3,.6);beep(880,.38,.3,.6);beep(1174.7,.76,.45,.6);
+    if(navigator.vibrate)navigator.vibrate([350,150,350,150,500])};
+  pattern();ringTimer=setInterval(pattern,1600);
+  if("Notification" in window&&Notification.permission==="granted"&&document.hidden){
+    try{new Notification("Dot Alarm",{body:(label||"Alarm")+" — "+timeText})}catch(e){}
+  }
+}
+function stopRing(){
+  clearInterval(ringTimer);ringTimer=null;
+  if(navigator.vibrate)navigator.vibrate(0);
+  $("ring").classList.remove("open");
+  var a=alarms.filter(function(x){return x.id===(ringing&&ringing.alarmId)})[0];
+  if(a&&(!a.days||!a.days.length)){a.on=false;save();renderCards()}
+  ringing=null;updateStatus();
+}
+$("ringStop").addEventListener("click",function(){stopRing();toast("Alarm stopped")});
+$("ringSnooze").addEventListener("click",function(){
+  snoozeLabel=(ringing&&ringing.label)||"Alarm";
+  snoozeAt=Date.now()+5*60000;
+  stopRing();toast("Snoozed — rings again in 5 minutes");updateStatus();
+});
+
+/* ---------- tick / firing ---------- */
+function tick(){
+  drawDots();updateNext();
+  if(!armed||ringing)return;
+  var now=Date.now();
+  if(testAt&&now>=testAt){testAt=0;var d=new Date();
+    startRing("Test alarm",fmt12(d.getHours(),d.getMinutes()),null);return}
+  if(snoozeAt&&now>=snoozeAt){snoozeAt=0;var d2=new Date();
+    startRing(snoozeLabel,fmt12(d2.getHours(),d2.getMinutes()),null);return}
+  for(var i=0;i<alarms.length;i++){
+    var a=alarms[i];if(!a.on)continue;
+    var p=a.time.split(":"),cand=new Date();
+    cand.setHours(+p[0],+p[1],0,0);
+    if(a.days&&a.days.length&&a.days.indexOf(cand.getDay())<0)continue;
+    var diff=now-cand.getTime();
+    var key=a.id+"|"+cand.toDateString()+"|"+a.time;
+    if(diff>=0&&diff<15*60000&&armedAt<=cand.getTime()+60000&&!fired[key]){
+      fired[key]=1;
+      try{localStorage.setItem(KEY+"-fired",JSON.stringify(fired))}catch(e){}
+      startRing(a.label||"Alarm",fmtTime(a.time),a.id);
+      return;
+    }
+  }
+}
+
+/* ---------- editor sheet ---------- */
+var editing=null,editDays=[];
+function buildDayChips(){
+  var wrap=$("fDays");wrap.innerHTML="";
+  ["S","M","T","W","T","F","S"].forEach(function(L,i){
+    var b=document.createElement("button");b.type="button";b.textContent=L;
+    b.setAttribute("aria-label",DAYNAMES[i]);
+    if(editDays.indexOf(i)>=0)b.className="sel";
+    b.addEventListener("click",function(){
+      var k=editDays.indexOf(i);
+      if(k>=0)editDays.splice(k,1);else editDays.push(i);
+      buildDayChips();
+    });
+    wrap.appendChild(b);
+  });
+}
+function openSheet(a,presetTime){
+  editing=a||null;
+  $("sheetTitle").textContent=a?"Edit alarm":"New alarm";
+  $("fTime").value=a?a.time:(presetTime||"07:00");
+  $("fLabel").value=a?(a.label||""):"";
+  editDays=a?(a.days||[]).slice():[];
+  $("sheetDelete").style.display=a?"":"none";
+  buildDayChips();
+  $("sheetBack").classList.add("open");
+}
+function closeSheet(){$("sheetBack").classList.remove("open")}
+$("addBtn").addEventListener("click",function(){openSheet(null)});
+$("sheetCancel").addEventListener("click",closeSheet);
+$("sheetBack").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+$("sheetDelete").addEventListener("click",function(){
+  if(editing){alarms=alarms.filter(function(x){return x.id!==editing.id});save();renderCards();toast("Alarm deleted")}
+  closeSheet();
+});
+$("sheetSave").addEventListener("click",function(){
+  var t=$("fTime").value;if(!t){toast("Pick a time");return}
+  var label=$("fLabel").value.trim()||"Alarm";
+  if(editing){editing.time=t;editing.label=label;editing.days=editDays.slice();editing.on=true}
+  else alarms.push({id:uid(),time:t,label:label,on:true,days:editDays.slice()});
+  save();renderCards();closeSheet();
+  toast("Saved "+fmtTime(t)+" — now tap ARM ALARMS");
+});
+
+/* ---------- ruler ---------- */
+var quickMins=7*60;
+(function(){
+  var now=new Date();quickMins=((now.getHours()+1)%24)*60;
+  function show(){$("rulerReadout").textContent=fmt12(Math.floor(quickMins/60),quickMins%60)}
+  show();
+  var strip=$("rulerStrip"),drag=null;
+  strip.addEventListener("pointerdown",function(e){drag={x:e.clientX,m:quickMins};
+    strip.setPointerCapture(e.pointerId)});
+  strip.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var delta=Math.round((e.clientX-drag.x)/4)*5;
+    quickMins=((drag.m+delta)%1440+1440)%1440;show();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    strip.addEventListener(ev,function(){drag=null})});
+  $("rulerAdd").addEventListener("click",function(){
+    var t=String(Math.floor(quickMins/60)).padStart(2,"0")+":"+
+          String(quickMins%60).padStart(2,"0");
+    openSheet(null,t);
+  });
+})();
+
+/* ---------- AI shortcuts ---------- */
+var APPS={
+  muse:{scheme:"muse://",fallback:null,name:"Muse"},
+  gemini:{scheme:"googlegemini://",fallback:"https://gemini.google.com/app",name:"Gemini"},
+  claude:{scheme:"claude://",fallback:"https://claude.ai/",name:"Claude"},
+  notebook:{scheme:"notebooklm://",fallback:"https://notebooklm.google.com/",name:"NotebookLM"}
+};
+document.querySelectorAll("[data-app]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var app=APPS[btn.getAttribute("data-app")];
+    toast("Opening "+app.name+"…");
+    var left=false;
+    var onHide=function(){left=true};
+    document.addEventListener("visibilitychange",onHide,{once:true});
+    window.location.href=app.scheme;
+    setTimeout(function(){
+      document.removeEventListener("visibilitychange",onHide);
+      if(!left&&document.visibilityState==="visible"){
+        if(app.fallback)window.location.href=app.fallback;
+        else toast("Couldn't open "+app.name+" — open it from your Home Screen");
+      }
+    },1300);
+  });
+});
+
+/* ---------- boot ---------- */
+load();renderCards();updateStatus();tick();
+setInterval(tick,500);
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change",function(){dialBuilt=false;tick()});
+var standalone=window.navigator.standalone||
+  (window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+if(standalone)$("installHint").style.display="none";
+try{
+  if(localStorage.getItem(ARMKEY)==="1"&&alarms.some(function(a){return a.on})){
+    $("armNote").innerHTML="You were armed before. <b>Tap ARM again</b> — iOS needs a tap before sound can play.";
+    toast("Tap ARM ALARMS to re-arm");
+  }
+}catch(e){}
+</script>
+</body>
+</html>
