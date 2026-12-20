@@ -95,8 +95,10 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
 .ruler.dragging .strip{cursor:grabbing}
 .ruler .strip.snapping{transition:background-position .18s ease-out}
 .ruler .strip::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--red);transform:translateX(-50%)}
-.ruler .readout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111110;
-  padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;pointer-events:none}
+.ruler-block{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ruler{width:100%}
+.ruler-readout{background:transparent;color:var(--ink);font-weight:800;
+  font-variant-numeric:tabular-nums;font-size:17px;line-height:1;letter-spacing:.02em;text-align:center}
 .ruler .plus{width:44px;height:44px;min-height:44px;border-radius:50%;background:#f4f4f0;color:#111110;
   font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
 
@@ -169,8 +171,9 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
   </section>
 
   <section class="ruler-block">
+    <div class="ruler-readout" id="rulerReadout">7:00 AM</div>
     <div class="ruler" id="rulerBar">
-      <div class="strip" id="rulerStrip"><span class="readout" id="rulerReadout">7:00 AM</span></div>
+      <div class="strip" id="rulerStrip"></div>
       <button class="plus" id="rulerAdd" aria-label="Add alarm at ruler time">+</button>
     </div>
   </section>
