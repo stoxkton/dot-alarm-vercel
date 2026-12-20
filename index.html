@@ -27,9 +27,10 @@
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
-.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:14px;
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;
   padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 4px 0}
+header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:2px 4px 0;text-align:center;width:100%}
+.app>section{width:100%}
 h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
 .date{color:var(--muted);font-weight:600;font-size:14px;margin-top:5px}
 .status-pill{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
@@ -43,7 +44,7 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
 .clock::before{content:"";position:absolute;inset:0;
   background-image:radial-gradient(var(--dotgrid) 1.1px,transparent 1.2px);background-size:13px 13px;opacity:.65}
 .clock canvas{position:relative;display:block;margin:0 auto;width:min(240px,62vw);height:auto}
-.clock-meta{position:relative;display:flex;justify-content:space-between;align-items:center;
+.clock-meta{position:relative;display:flex;justify-content:center;gap:10px;align-items:center;
   color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px 6px 2px}
 .clock-meta .ampm{color:var(--ink);background:var(--card);border:1px solid var(--line);
   border-radius:999px;padding:4px 10px;letter-spacing:.12em}
@@ -63,42 +64,26 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
 .orb.Muse{background:#d9d0bf}.orb.gemini{background:#f4b9e4}
 .orb.claude{background:#a9c6ae}.orb.notebook{background:#c3b8f2}
 
-/* arm bar */
-.arm{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:16px}
-.next-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
-.next-label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
-.next-val{font-size:17px;font-weight:800;letter-spacing:-.01em;text-align:right}
-.arm-btn{width:100%;background:var(--ink);color:var(--bg);border-radius:999px;padding:16px;
-  font-size:16px;font-weight:800;letter-spacing:.14em;display:flex;align-items:center;justify-content:center;gap:10px}
-.arm-btn .rec{width:11px;height:11px;border-radius:50%;background:var(--red)}
-.arm-btn.armed{background:var(--red);color:#fff}
-.arm-btn.armed .rec{background:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.arm-sub{display:flex;gap:8px;margin-top:10px}
-.arm-sub button{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 6px;
-  font-size:13px;font-weight:700;background:var(--panel)}
-.arm-note{margin:12px 4px 0;color:var(--muted);font-size:12.5px;line-height:1.45;text-align:center}
-.arm-note b{color:var(--ink)}
 
 /* alarms */
-.alarms-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0}
+.alarms-head{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 4px 0}
 .alarms-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
 .add-btn{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);
   font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}
-.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cards:empty{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
-  padding:14px;text-align:left;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%}
+  padding:14px;text-align:center;align-items:center;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1 1 150px;max-width:calc(50% - 6px)}
 .card.off{opacity:.52}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card .top{display:flex;justify-content:center;align-items:center;gap:10px;width:100%}
 .toggle{width:46px;height:46px;min-height:46px;border-radius:50%;background:var(--ink);color:var(--bg);
   font-size:11px;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;flex:none}
 .card.off .toggle{background:transparent;color:var(--muted);border:1.5px solid var(--faint)}
-.card .when{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-align:right;padding-top:4px}
+.card .when{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-align:center}
 .card .label{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .time{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .card .time small{font-size:14px;color:var(--muted);font-weight:700;margin-left:3px}
-.empty{grid-column:1/-1;background:var(--panel);border:1.5px dashed var(--faint);border-radius:24px;
-  padding:26px 18px;text-align:center;color:var(--muted);font-weight:600;line-height:1.5}
 
 /* ruler quick-set */
 .ruler{background:#111110;color:#f4f4f0;border-radius:999px;padding:10px 8px 10px 18px;
@@ -111,17 +96,15 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
   padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;pointer-events:none}
 .ruler .plus{width:44px;height:44px;min-height:44px;border-radius:50%;background:#f4f4f0;color:#111110;
   font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
-.ruler-hint{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin:8px 0 0}
-footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.55;padding:2px 18px 0}
 
 /* sheet */
-.sheet-back{position:fixed;inset:0;background:rgba(10,10,9,.45);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.sheet-back{position:fixed;inset:0;background:rgba(10,10,9,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 .sheet-back.open{display:flex}
-.sheet{background:var(--card);width:min(560px,100%);border-radius:28px 28px 0 0;
+.sheet{background:var(--card);width:min(560px,100%);border-radius:28px;text-align:center;
   padding:20px 20px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px)}
 .sheet h3{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
 .sheet label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--muted);margin:14px 0 7px}
-.sheet input[type=time],.sheet input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:700;
+.sheet input[type=time],.sheet input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:700;text-align:center;
   background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;min-height:52px}
 .days{display:flex;gap:7px}
 .days button{flex:1;height:46px;border-radius:50%;border:1.5px solid var(--faint);font-weight:800;font-size:13px;color:var(--muted)}
@@ -150,13 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.55;padd
   transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;
   padding:13px 20px;font-weight:700;font-size:14px;z-index:70;transition:transform .3s,opacity .3s,visibility .3s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
-@media (min-width:900px){
-  .app{max-width:1040px;display:grid;align-items:start;grid-template-columns:1fr 1fr;align-content:start;
-    grid-template-areas:"head head" "clock arm" "mid alarms" "mid ruler" "foot foot"}
-  header{grid-area:head}.clock{grid-area:clock}.mid{grid-area:mid}.arm{grid-area:arm}
-  .alarms-block{grid-area:alarms}.ruler-block{grid-area:ruler}footer{grid-area:foot}
-  .clock canvas{width:270px}
-}
+@media (min-width:900px){.clock canvas{width:270px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -182,16 +159,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.55;padd
     </div>
   </section>
 
-  <section class="arm">
-    <div class="next-line"><span class="next-label">NEXT ALARM</span><span class="next-val" id="nextVal">None on</span></div>
-    <button class="arm-btn" id="armBtn"><span class="rec"></span><span id="armText">ARM ALARMS</span></button>
-    <div class="arm-sub">
-      <button id="testBtn">Test in 10s</button>
-      <button id="soundBtn">Test sound</button>
-      <button id="clockBtn">Backup in Clock</button>
-    </div>
-    <p class="arm-note" id="armNote">Tap <b>Arm</b>, plug in, and leave this app open. A web app can't ring once iOS closes it — that's why the backup matters.</p>
-  </section>
 
   <section class="alarms-block">
     <div class="alarms-head"><h2>Your alarms</h2><button class="add-btn" id="addBtn" aria-label="Add alarm">+</button></div>
@@ -203,10 +170,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.55;padd
       <div class="strip" id="rulerStrip"><span class="readout" id="rulerReadout">7:00 AM</span></div>
       <button class="plus" id="rulerAdd" aria-label="Add alarm at ruler time">+</button>
     </div>
-    <p class="ruler-hint">Drag the ruler to pick a time, tap + to add it</p>
   </section>
 
-  <footer id="installHint">On iPhone: Share → Add to Home Screen, then open it from there so it runs full screen.</footer>
 </main>
 
 <div class="sheet-back" id="sheetBack">
@@ -241,7 +206,7 @@ var $=function(id){return document.getElementById(id)};
 var KEY="dot-alarm-v1", ARMKEY="dot-alarm-armed";
 var DAYNAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var alarms=[], armed=false, armedAt=0, wakeLock=null, audioCtx=null, keepOsc=null;
-var ringing=null, ringTimer=null, vibTimer=null, snoozeAt=0, snoozeLabel="", testAt=0;
+var ringing=null, ringTimer=null, vibTimer=null, snoozeAt=0, snoozeLabel="", interacted=false;
 var fired={}; try{fired=JSON.parse(localStorage.getItem(KEY+"-fired")||"{}")}catch(e){}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(alarms))}catch(e){}}
@@ -278,17 +243,7 @@ function nextAlarm(){
   alarms.forEach(function(a){if(!a.on)return;var d=nextOccurrence(a,now);
     if(d&&(!best||d<best)){best=d;bestA=a}});
   if(snoozeAt>Date.now()&&(!best||snoozeAt<best.getTime()))return{at:new Date(snoozeAt),alarm:{label:snoozeLabel+" (snooze)"}};
-  if(testAt>Date.now()&&(!best||testAt<best.getTime()))return{at:new Date(testAt),alarm:{label:"Test alarm"}};
   return best?{at:best,alarm:bestA}:null;
-}
-function inText(at){
-  var ms=at-Date.now();if(ms<0)ms=0;
-  var mins=Math.round(ms/60000);
-  if(mins<1)return "in under a minute";
-  if(mins<60)return "in "+mins+" min";
-  var h=Math.floor(mins/60),m=mins%60;
-  if(h<24)return "in "+h+"h"+(m?" "+m+"m":"");
-  return "in "+Math.floor(h/24)+"d "+(h%24)+"h";
 }
 var toastT=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -364,9 +319,6 @@ function drawDial(now){
 /* ---------- cards ---------- */
 function renderCards(){
   var wrap=$("cards");wrap.innerHTML="";
-  if(!alarms.length){
-    wrap.innerHTML='<div class="empty">No alarms yet.<br>Tap + or drag the ruler below.</div>';
-  }
   alarms.slice().sort(function(a,b){return a.time<b.time?-1:1}).forEach(function(a){
     var card=document.createElement("div");
     card.className="card"+(a.on?"":" off");
@@ -376,24 +328,16 @@ function renderCards(){
       '<div><div class="label"></div><div class="time">'+hh+":"+(+p[1]<10?"0":"")+(+p[1])+"<small>"+ap+"</small></div></div>";
     card.querySelector(".label").textContent=a.label||"Alarm";
     card.querySelector(".toggle").addEventListener("click",function(e){
-      e.stopPropagation();a.on=!a.on;save();renderCards();updateStatus();
+      e.stopPropagation();a.on=!a.on;save();renderCards();if(a.on)autoArm();updateStatus();
       toast(a.on?("Alarm on — "+fmtTime(a.time)):"Alarm off");
     });
     card.addEventListener("click",function(){openSheet(a)});
     wrap.appendChild(card);
   });
-  updateNext();
-}
-function updateNext(){
-  var nx=nextAlarm();
-  $("nextVal").textContent=nx?(fmt12(nx.at.getHours(),nx.at.getMinutes())+" · "+inText(nx.at)):"None on";
 }
 function updateStatus(){
   $("statusPill").classList.toggle("armed",armed);
   $("statusText").textContent=armed?"ARMED":"NOT ARMED";
-  $("armBtn").classList.toggle("armed",armed);
-  $("armText").textContent=armed?"ARMED — TAP TO DISARM":"ARM ALARMS";
-  updateNext();
 }
 
 /* ---------- audio / wake lock ---------- */
@@ -411,7 +355,6 @@ function beep(freq,when,dur,vol){
   g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.05);
 }
-function chime(){ensureAudio();beep(880,0,.28,.45);beep(1174.7,.22,.34,.45);beep(1568,.48,.5,.4)}
 function startKeepalive(){
   if(!audioCtx||keepOsc)return;
   try{keepOsc=audioCtx.createOscillator();var g=audioCtx.createGain();
@@ -425,42 +368,22 @@ function requestWake(){
     wakeLock=wl;wl.addEventListener("release",function(){wakeLock=null});
   }).catch(function(){});
 }
-function arm(fromTest){
-  var anyOn=alarms.some(function(a){return a.on})||testAt>Date.now()||snoozeAt>Date.now();
-  if(!anyOn){toast("Turn an alarm ON first, then arm");return false}
-  ensureAudio();chime();startKeepalive();requestWake();
+function autoArm(){
+  interacted=true;
+  ensureAudio();startKeepalive();requestWake();
   if("Notification" in window&&Notification.permission==="default"){
     try{Notification.requestPermission()}catch(e){}
   }
-  armed=true;armedAt=Date.now();
-  try{localStorage.setItem(ARMKEY,"1")}catch(e){}
-  $("armNote").innerHTML="Armed. <b>Leave this app open and plugged in</b> — screen stays awake. It will ring out loud at the time above.";
+  if(!armed){armed=true;armedAt=Date.now();
+    try{localStorage.setItem(ARMKEY,"1")}catch(e){}}
   updateStatus();
-  if(!fromTest)toast("Armed — next alarm "+$("nextVal").textContent);
-  return true;
 }
-function disarm(){
-  armed=false;testAt=0;
-  try{localStorage.removeItem(ARMKEY)}catch(e){}
-  stopKeepalive();
-  if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
-  $("armNote").innerHTML="Tap <b>Arm</b>, plug in, and leave this app open. A web app can't ring once iOS closes it — that's why the backup matters.";
-  updateStatus();toast("Disarmed");
-}
-$("armBtn").addEventListener("click",function(){armed?disarm():arm(false)});
-$("soundBtn").addEventListener("click",function(){ensureAudio();chime();toast("That's the alarm sound")});
-$("testBtn").addEventListener("click",function(){
-  testAt=Date.now()+10000;
-  if(arm(true))toast("Test alarm rings in 10 seconds — keep the app open");
-  updateStatus();
-});
-$("clockBtn").addEventListener("click",function(){
-  toast("Opening Clock — set the same time there as a backup");
-  setTimeout(function(){window.location.href="clock-alarm://"},350);
+["pointerdown","keydown","touchstart"].forEach(function(ev){
+  document.addEventListener(ev,function(){autoArm()},{passive:true});
 });
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"){
-    if(armed){requestWake();ensureAudio()}
+    if(interacted||armed){autoArm()}
     tick();
   }
 });
@@ -497,11 +420,9 @@ $("ringSnooze").addEventListener("click",function(){
 
 /* ---------- tick / firing ---------- */
 function tick(){
-  drawDots();updateNext();
+  drawDots();
   if(!armed||ringing)return;
   var now=Date.now();
-  if(testAt&&now>=testAt){testAt=0;var d=new Date();
-    startRing("Test alarm",fmt12(d.getHours(),d.getMinutes()),null);return}
   if(snoozeAt&&now>=snoozeAt){snoozeAt=0;var d2=new Date();
     startRing(snoozeLabel,fmt12(d2.getHours(),d2.getMinutes()),null);return}
   for(var i=0;i<alarms.length;i++){
@@ -559,8 +480,8 @@ $("sheetSave").addEventListener("click",function(){
   var label=$("fLabel").value.trim()||"Alarm";
   if(editing){editing.time=t;editing.label=label;editing.days=editDays.slice();editing.on=true}
   else alarms.push({id:uid(),time:t,label:label,on:true,days:editDays.slice()});
-  save();renderCards();closeSheet();
-  toast("Saved "+fmtTime(t)+" — now tap ARM ALARMS");
+  save();renderCards();closeSheet();autoArm();
+  toast("Saved "+fmtTime(t));
 });
 
 /* ---------- ruler ---------- */
@@ -616,15 +537,6 @@ load();renderCards();updateStatus();tick();
 setInterval(tick,500);
 if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change",function(){dialBuilt=false;tick()});
-var standalone=window.navigator.standalone||
-  (window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
-if(standalone)$("installHint").style.display="none";
-try{
-  if(localStorage.getItem(ARMKEY)==="1"&&alarms.some(function(a){return a.on})){
-    $("armNote").innerHTML="You were armed before. <b>Tap ARM again</b> — iOS needs a tap before sound can play.";
-    toast("Tap ARM ALARMS to re-arm");
-  }
-}catch(e){}
 </script>
 </body>
 </html>
