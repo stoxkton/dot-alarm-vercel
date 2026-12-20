@@ -87,10 +87,13 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
 
 /* ruler quick-set */
 .ruler{background:#111110;color:#f4f4f0;border-radius:999px;padding:10px 8px 10px 18px;
-  display:flex;align-items:center;gap:12px;overflow:hidden;user-select:none}
-.ruler .strip{flex:1;height:44px;position:relative;cursor:ew-resize;touch-action:none;
-  background:repeating-linear-gradient(90deg,rgba(244,244,240,.55) 0 1px,transparent 1px 9px) center/100% 16px no-repeat,
-             repeating-linear-gradient(90deg,rgba(244,244,240,.9) 0 1px,transparent 1px 45px) center/100% 28px no-repeat}
+  display:flex;align-items:center;gap:12px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.ruler .strip{flex:1;height:44px;position:relative;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background-image:repeating-linear-gradient(90deg,rgba(244,244,240,.55) 0 1px,transparent 1px 9px),
+             repeating-linear-gradient(90deg,rgba(244,244,240,.9) 0 1px,transparent 1px 45px);
+  background-repeat:repeat-x;background-size:9px 16px,45px 28px;background-position:0 center,0 center}
+.ruler.dragging .strip{cursor:grabbing}
+.ruler .strip.snapping{transition:background-position .18s ease-out}
 .ruler .strip::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--red);transform:translateX(-50%)}
 .ruler .readout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111110;
   padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;pointer-events:none}
@@ -166,7 +169,7 @@ h1{margin:0;font-size:34px;letter-spacing:-.03em;line-height:1}
   </section>
 
   <section class="ruler-block">
-    <div class="ruler">
+    <div class="ruler" id="rulerBar">
       <div class="strip" id="rulerStrip"><span class="readout" id="rulerReadout">7:00 AM</span></div>
       <button class="plus" id="rulerAdd" aria-label="Add alarm at ruler time">+</button>
     </div>
@@ -472,7 +475,8 @@ $("addBtn").addEventListener("click",function(){openSheet(null)});
 $("sheetCancel").addEventListener("click",closeSheet);
 $("sheetBack").addEventListener("click",function(e){if(e.target===this)closeSheet()});
 $("sheetDelete").addEventListener("click",function(){
-  if(editing){alarms=alarms.filter(function(x){return x.id!==editing.id});save();renderCards();toast("Alarm deleted")}
+  if(editing){alarms=alarms.filter(function(x){return x.id!==editing.id});save();renderCards();editing=null}
+  clearTimeout(toastT);$("toast").classList.remove("show");
   closeSheet();
 });
 $("sheetSave").addEventListener("click",function(){
@@ -488,18 +492,77 @@ $("sheetSave").addEventListener("click",function(){
 var quickMins=7*60;
 (function(){
   var now=new Date();quickMins=((now.getHours()+1)%24)*60;
-  function show(){$("rulerReadout").textContent=fmt12(Math.floor(quickMins/60),quickMins%60)}
-  show();
-  var strip=$("rulerStrip"),drag=null;
-  strip.addEventListener("pointerdown",function(e){drag={x:e.clientX,m:quickMins};
-    strip.setPointerCapture(e.pointerId)});
-  strip.addEventListener("pointermove",function(e){
+  var strip=$("rulerStrip"),bar=$("rulerBar"),drag=null,raf=null;
+  var PX_PER_MIN=9/5; /* one 9px minor tick = 5 minutes */
+  var offset=-quickMins*PX_PER_MIN;
+  function paint(){
+    var mins=Math.round((-offset/PX_PER_MIN)/5)*5;
+    quickMins=((mins%1440)+1440)%1440;
+    var cx=strip.clientWidth/2;
+    strip.style.backgroundPosition=(cx+offset)+"px center, "+(cx+offset)+"px center";
+    $("rulerReadout").textContent=fmt12(Math.floor(quickMins/60),quickMins%60);
+  }
+  function snap(){
+    strip.classList.add("snapping");
+    offset=Math.round(offset/9)*9;
+    paint();
+    setTimeout(function(){strip.classList.remove("snapping")},200);
+  }
+  function stopInertia(){if(raf){cancelAnimationFrame(raf);raf=null}}
+  function inertia(vel){
+    stopInertia();
+    if(Math.abs(vel)<0.08||
+       (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){snap();return}
+    var last=performance.now();
+    var step=function(t){
+      var dt=Math.min(32,t-last);last=t;
+      offset+=vel*dt;vel*=Math.pow(0.94,dt/16);paint();
+      if(Math.abs(vel)>0.02)raf=requestAnimationFrame(step);
+      else{raf=null;snap()}
+    };
+    raf=requestAnimationFrame(step);
+  }
+  function isPlus(e){return e.target&&e.target.closest&&e.target.closest("#rulerAdd")}
+  function start(x){
+    stopInertia();strip.classList.remove("snapping");
+    drag={x:x,offset:offset,lastX:x,lastT:performance.now(),vel:0};
+    bar.classList.add("dragging");
+  }
+  function move(x){
     if(!drag)return;
-    var delta=Math.round((e.clientX-drag.x)/4)*5;
-    quickMins=((drag.m+delta)%1440+1440)%1440;show();
+    var t=performance.now(),dt=t-drag.lastT;
+    if(dt>0)drag.vel=drag.vel*0.7+((x-drag.lastX)/dt)*0.3;
+    drag.lastX=x;drag.lastT=t;
+    offset=drag.offset+(x-drag.x); /* ticks follow the finger 1:1 */
+    paint();
+  }
+  function end(){
+    if(!drag)return;
+    var vel=drag.vel;drag=null;bar.classList.remove("dragging");
+    inertia(vel);
+  }
+  bar.addEventListener("pointerdown",function(e){
+    if(isPlus(e))return;
+    e.preventDefault();start(e.clientX);
+    try{bar.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  bar.addEventListener("pointermove",function(e){
+    if(!drag)return;e.preventDefault();move(e.clientX);
   });
   ["pointerup","pointercancel"].forEach(function(ev){
-    strip.addEventListener(ev,function(){drag=null})});
+    bar.addEventListener(ev,function(){end()})});
+  /* touch fallback: absolute-position math makes double-firing harmless */
+  bar.addEventListener("touchstart",function(e){
+    if(isPlus(e)||drag)return;
+    e.preventDefault();start(e.touches[0].clientX);
+  },{passive:false});
+  bar.addEventListener("touchmove",function(e){
+    if(!drag)return;e.preventDefault();move(e.touches[0].clientX);
+  },{passive:false});
+  ["touchend","touchcancel"].forEach(function(ev){
+    bar.addEventListener(ev,function(){end()})});
+  window.addEventListener("resize",paint);
+  paint();requestAnimationFrame(paint);
   $("rulerAdd").addEventListener("click",function(){
     var t=String(Math.floor(quickMins/60)).padStart(2,"0")+":"+
           String(quickMins%60).padStart(2,"0");
